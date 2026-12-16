@@ -31,7 +31,7 @@ const WorkVisual = ({
       >
         <div className="absolute inset-x-[8%] top-1/2 h-px -rotate-6 bg-blue-300/35" />
         <span
-          className="font-rubik text-[clamp(6rem,22vw,20rem)] font-semibold leading-none tracking-[-0.08em] text-white/[0.09]"
+          className="font-rubik text-[clamp(5rem,18vw,14rem)] font-semibold leading-none tracking-[-0.08em] text-white/[0.09]"
           aria-hidden="true"
         >
           {monogram}
