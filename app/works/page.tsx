@@ -5,7 +5,7 @@ import { Heading } from "@/components/heading";
 import { PageContainer } from "@/components/page-container";
 import { ProjectCard } from "@/components/project-card";
 import { Badge } from "@/components/ui/badge";
-import { SITE_CONFIG } from "@/lib/constants";
+import { getWorkImage, SITE_CONFIG } from "@/lib/constants";
 import { Contents } from "@/lib/types/content";
 import { client } from "@/lib/utils/client";
 
@@ -46,8 +46,10 @@ const Works = async () => {
           aria-label="プロジェクト一覧"
         >
           {contents.map((content, index) => {
-            const imagePath =
-              content.image?.[0]?.url || "/no_image.png";
+            const imagePath = getWorkImage(
+              content.id,
+              content.image,
+            );
             return (
               <ProjectCard
                 key={content.id}

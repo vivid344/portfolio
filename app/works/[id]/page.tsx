@@ -12,7 +12,7 @@ import { Heading } from "@/components/heading";
 import { PageContainer } from "@/components/page-container";
 import { Badge } from "@/components/ui/badge";
 import { Wrapper } from "@/components/wrapper";
-import { SITE_CONFIG } from "@/lib/constants";
+import { getWorkImage, SITE_CONFIG } from "@/lib/constants";
 import { Content } from "@/lib/types/content";
 import { client } from "@/lib/utils/client";
 
@@ -29,7 +29,7 @@ const generateMetadata = async (
     endpoint: "works",
     contentId: id,
   });
-  const image = content.image?.[0]?.url;
+  const image = getWorkImage(content.id, content.image);
   const previousImages =
     (await parent).openGraph?.images || [];
   return {
@@ -78,9 +78,7 @@ const ContentPage = async ({
             y={0}
           >
             <Image
-              src={
-                content.image?.[0]?.url || "/no_image.png"
-              }
+              src={getWorkImage(content.id, content.image)}
               alt={content.title}
               loading="eager"
               priority
