@@ -25,6 +25,7 @@ const metadata: Metadata = {
 const Works = async () => {
   const { contents }: Contents = await client.get({
     endpoint: "works",
+    queries: { limit: 100 },
   });
 
   return (
