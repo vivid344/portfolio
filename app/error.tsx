@@ -2,11 +2,9 @@
 
 import { useEffect } from "react";
 import Link from "next/link";
-import { Home, RefreshCw } from "lucide-react";
+import { ArrowLeft, RefreshCw } from "lucide-react";
 
 import { PageContainer } from "@/components/page-container";
-import { Button } from "@/components/ui/button";
-import { Wrapper } from "@/components/wrapper";
 
 type ErrorProps = {
   error: Error & { digest?: string };
@@ -19,63 +17,50 @@ const Error = ({ error, reset }: ErrorProps) => {
   }, [error]);
 
   return (
-    <PageContainer centered>
+    <PageContainer className="items-center px-6 py-16 sm:px-10 lg:px-16">
       <div
-        className="flex size-full flex-col items-center justify-center gap-6 text-center"
+        className="mx-auto grid w-full max-w-[1100px] gap-10 border-y border-[var(--portfolio-line)] py-14 md:grid-cols-[0.55fr_1.45fr] md:items-center md:py-20"
         role="alert"
         aria-live="assertive"
         aria-labelledby="error-title"
-        aria-describedby="error-description"
       >
-        <Wrapper y={-50}>
+        <p className="font-rubik text-5xl font-semibold -tracking-wider text-[var(--portfolio-accent)] sm:text-6xl">
+          Error
+        </p>
+        <div>
           <h1
             id="error-title"
-            className="font-rubik text-8xl font-bold text-primary max-sm:text-6xl"
+            className="font-rubik text-3xl font-semibold tracking-tight text-[var(--portfolio-ink)] sm:text-4xl"
           >
-            Error
-            <span className="sr-only">
-              - 問題が発生しました
-            </span>
+            ページを表示できませんでした
           </h1>
-        </Wrapper>
-        <Wrapper delay={0.2}>
-          <h2 className="font-poppins text-2xl text-[var(--text-secondary)] max-sm:text-xl">
-            問題が発生しました
-          </h2>
-        </Wrapper>
-        <Wrapper delay={0.3}>
-          <p
-            id="error-description"
-            className="max-w-md font-poppins text-base text-muted-foreground"
-          >
-            申し訳ございません。予期せぬエラーが発生しました。
-            再度お試しいただくか、ホームページに戻ってください。
+          <p className="mt-5 max-w-xl text-base leading-8 text-[var(--portfolio-muted)]">
+            一時的な問題の可能性があります。再試行するか、ホームへ戻ってください。
           </p>
-        </Wrapper>
-        <Wrapper delay={0.4}>
-          <div
-            className="flex gap-4"
-            role="group"
-            aria-label="エラー回復オプション"
-          >
-            <Button onClick={reset} variant="outline">
+          <div className="mt-8 flex flex-wrap gap-3">
+            <button
+              type="button"
+              onClick={reset}
+              className="inline-flex items-center gap-2 rounded-full bg-[var(--portfolio-ink)] px-5 py-2.5 text-sm font-semibold text-[var(--portfolio-canvas)] transition-colors hover:bg-[var(--portfolio-accent)] hover:text-white"
+            >
               <RefreshCw
-                className="mr-2 size-4"
+                className="size-4"
                 aria-hidden="true"
               />
               再試行
-            </Button>
-            <Button asChild variant="ghost">
-              <Link href="/">
-                <Home
-                  className="mr-2 size-4"
-                  aria-hidden="true"
-                />
-                ホームへ戻る
-              </Link>
-            </Button>
+            </button>
+            <Link
+              href="/"
+              className="inline-flex items-center gap-2 rounded-full border border-[var(--portfolio-line)] px-5 py-2.5 text-sm font-semibold text-[var(--portfolio-ink)] transition-colors hover:border-[var(--portfolio-accent)] hover:text-[var(--portfolio-accent)]"
+            >
+              <ArrowLeft
+                className="size-4"
+                aria-hidden="true"
+              />
+              ホームへ戻る
+            </Link>
           </div>
-        </Wrapper>
+        </div>
       </div>
     </PageContainer>
   );

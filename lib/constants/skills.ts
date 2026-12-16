@@ -6,11 +6,20 @@ export const LANGUAGES = [
 ] as const;
 
 export const FRAMEWORKS = [
-  "React.js",
+  "React",
   "Next.js",
-  "Gatsby.js",
+  "Gatsby",
   "Angular",
   "Tailwind CSS",
+] as const;
+
+export const TOOLS = [
+  "Claude Code",
+  "Codex",
+  "MCP",
+  "GitHub Actions",
+  "microCMS",
+  "Vercel",
 ] as const;
 
 export type Language = (typeof LANGUAGES)[number];

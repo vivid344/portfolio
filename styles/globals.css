@@ -34,9 +34,15 @@
 
     --radius: 0.5rem;
 
-    --dot-pattern: #21b5bf;
     --text-secondary: #1f2937;
     --timeline-border: #3c3c3c;
+
+    --portfolio-canvas: #f5f7fb;
+    --portfolio-surface: #ffffff;
+    --portfolio-ink: #0f172a;
+    --portfolio-muted: #526078;
+    --portfolio-line: #d9e0ec;
+    --portfolio-accent: #2457d6;
   }
 
   .dark {
@@ -68,9 +74,15 @@
     --input: 217.2 32.6% 17.5%;
     --ring: 212.7 26.8% 83.9%;
 
-    --dot-pattern: #1a8a92;
     --text-secondary: #d1d5db;
     --timeline-border: #6b7280;
+
+    --portfolio-canvas: #050914;
+    --portfolio-surface: #0b1222;
+    --portfolio-ink: #f8fafc;
+    --portfolio-muted: #a7b2c5;
+    --portfolio-line: #243047;
+    --portfolio-accent: #79a7ff;
   }
 }
 
@@ -79,7 +91,8 @@
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground;
+    background: var(--portfolio-canvas);
+    color: var(--portfolio-ink);
   }
 }
 

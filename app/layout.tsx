@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Poppins, Rubik } from "next/font/google";
+import Link from "next/link";
 
 import "@/styles/globals.css";
 
@@ -39,11 +40,11 @@ export const viewport: Viewport = {
   themeColor: [
     {
       media: "(prefers-color-scheme: light)",
-      color: "#ffffff",
+      color: "#f5f7fb",
     },
     {
       media: "(prefers-color-scheme: dark)",
-      color: "#030712",
+      color: "#050914",
     },
   ],
 };
@@ -122,15 +123,41 @@ const RootLayout = ({ children }: PropsWithChildren) => {
             メインコンテンツへスキップ
           </a>
           <header
-            className="sticky top-0 z-10 flex h-12 items-center justify-between gap-4 border-b bg-background px-4 md:h-16 md:px-6"
+            className="sticky top-0 z-50 border-b border-[var(--portfolio-line)] bg-[var(--portfolio-canvas)]"
             role="banner"
           >
-            <Navigation />
-            <ThemeToggle />
+            <div className="mx-auto flex h-16 w-full max-w-[1500px] items-center justify-between gap-4 px-5 sm:px-8 lg:h-[72px] lg:px-12">
+              <Link
+                href="/"
+                className="font-rubik text-base font-semibold tracking-[-0.04em] text-[var(--portfolio-ink)] sm:text-lg"
+                aria-label="三好良弥 ホーム"
+              >
+                RM
+                <span className="text-[var(--portfolio-accent)]">
+                  .
+                </span>
+              </Link>
+              <div className="ml-auto flex items-center gap-3 sm:gap-6">
+                <Navigation />
+                <div className="h-5 w-px bg-[var(--portfolio-line)]" />
+                <ThemeToggle />
+              </div>
+            </div>
           </header>
           <main id="main-content" role="main">
             {children}
           </main>
+          <footer className="border-t border-[var(--portfolio-line)]">
+            <div className="mx-auto flex w-full max-w-[1500px] flex-col gap-2 px-5 py-6 text-xs text-[var(--portfolio-muted)] sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-12">
+              <p>
+                © {new Date().getFullYear()} Ryoya Miyoshi
+              </p>
+              <p>
+                Web engineering / Product development / AI
+                workflow
+              </p>
+            </div>
+          </footer>
         </ThemeProvider>
         <SpeedInsights />
         <Analytics />

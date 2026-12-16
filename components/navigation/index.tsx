@@ -18,7 +18,7 @@ export const Navigation = () => {
 
   return (
     <nav
-      className="flex gap-4 text-sm font-medium md:items-center md:gap-5 md:text-lg lg:gap-6"
+      className="flex items-center gap-3 text-xs font-medium sm:gap-5 sm:text-sm lg:gap-7"
       aria-label="メインナビゲーション"
     >
       {NAV_LINKS.map((item) => {
@@ -29,17 +29,13 @@ export const Navigation = () => {
             href={item.href}
             aria-current={active ? "page" : undefined}
             className={cn(
-              "flex items-center rounded-sm transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+              "relative py-2 transition-colors after:absolute after:inset-x-0 after:-bottom-px after:h-px after:origin-left after:scale-x-0 after:bg-[var(--portfolio-accent)] after:transition-transform hover:text-[var(--portfolio-ink)] hover:after:scale-x-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4",
               active
-                ? "text-foreground"
-                : "text-muted-foreground",
+                ? "text-[var(--portfolio-ink)] after:scale-x-100"
+                : "text-[var(--portfolio-muted)]",
             )}
           >
-            <item.icon
-              className="size-4 md:size-5"
-              aria-hidden="true"
-            />
-            <span className="ml-1">{item.title}</span>
+            {item.title}
           </Link>
         );
       })}

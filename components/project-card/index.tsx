@@ -54,19 +54,19 @@ const ProjectCard = (props: Props) => {
             />
             <div className="absolute inset-0 border border-black/10 ring-1 ring-inset ring-white/10 dark:border-white/10" />
           </div>
-          <div className="flex items-start justify-between gap-6 border-b border-slate-300 py-5 dark:border-slate-700">
+          <div className="flex items-start justify-between gap-8 border-b border-[var(--portfolio-line)] py-5">
             <div className="min-w-0">
               <h2
                 id={`project-title-${props.id}`}
-                className="font-rubik text-xl font-semibold tracking-tight text-slate-950 dark:text-white sm:text-2xl"
+                className="font-rubik text-lg font-semibold tracking-tight text-[var(--portfolio-ink)] sm:text-xl"
               >
                 {props.title}
               </h2>
-              <p className="mt-2 line-clamp-1 text-sm leading-6 text-slate-600 dark:text-slate-400">
+              <p className="mt-2 line-clamp-1 text-sm leading-6 text-[var(--portfolio-muted)]">
                 {props.technology}
               </p>
             </div>
-            <span className="flex size-11 shrink-0 items-center justify-center rounded-full border border-slate-300 transition-colors group-hover:border-blue-600 group-hover:bg-blue-600 group-hover:text-white dark:border-slate-700 dark:group-hover:border-blue-400 dark:group-hover:bg-blue-400 dark:group-hover:text-slate-950">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-full border border-[var(--portfolio-line)] text-[var(--portfolio-muted)] transition-colors group-hover:border-[var(--portfolio-accent)] group-hover:bg-[var(--portfolio-accent)] group-hover:text-white">
               <ArrowUpRight
                 className="size-5"
                 aria-hidden="true"

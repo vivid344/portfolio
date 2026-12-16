@@ -28,26 +28,26 @@ const Works = async () => {
   });
 
   return (
-    <PageContainer className="bg-[#f5f7fb] px-6 py-14 [background-image:none] dark:bg-[#050914] sm:px-10 lg:px-16 lg:py-20">
-      <div className="mx-auto w-full max-w-[1400px]">
-        <header className="grid gap-8 border-b border-slate-300 pb-12 dark:border-slate-700 lg:grid-cols-[minmax(0,1.25fr)_minmax(18rem,0.75fr)] lg:items-end">
+    <PageContainer className="px-6 py-14 sm:px-10 lg:px-16 lg:py-20">
+      <div className="mx-auto w-full max-w-[1280px]">
+        <header className="grid gap-8 border-b border-[var(--portfolio-line)] pb-12 lg:grid-cols-[minmax(0,1.25fr)_minmax(18rem,0.75fr)] lg:items-end">
           <div>
-            <p className="mb-4 text-sm font-medium text-blue-700 dark:text-blue-400">
+            <p className="mb-4 text-sm font-medium text-[var(--portfolio-accent)]">
               実績
             </p>
-            <h1 className="max-w-4xl font-rubik text-[clamp(3.25rem,9vw,8rem)] font-semibold leading-[0.86] tracking-[-0.065em] text-slate-950 dark:text-white">
+            <h1 className="max-w-4xl font-rubik text-[clamp(2.5rem,5vw,5rem)] font-semibold leading-[0.94] -tracking-wider text-[var(--portfolio-ink)]">
               Selected
               <br />
               Work
             </h1>
           </div>
-          <p className="max-w-xl text-base leading-8 text-slate-600 dark:text-slate-300 lg:pb-2 lg:text-lg">
+          <p className="max-w-xl text-base leading-8 text-[var(--portfolio-muted)] lg:pb-2 lg:text-lg">
             Webサービスの設計・実装から、事業や店舗の公式サイトまで。
             役割と目的に向き合い、公開後の運用も見据えて制作しています。
           </p>
         </header>
         <section
-          className="grid w-full grid-cols-1 gap-x-7 gap-y-14 pt-12 md:grid-cols-2 lg:gap-x-10 lg:gap-y-20 lg:pt-16"
+          className="grid w-full grid-cols-1 gap-y-14 pt-12 md:grid-cols-2 md:gap-x-16 lg:gap-x-24 lg:gap-y-20 lg:pt-16"
           aria-label="プロジェクト一覧"
         >
           {contents.map((content, index) => {

@@ -1,11 +1,8 @@
 import { Metadata } from "next";
 import Link from "next/link";
-import { School } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
-import { Heading } from "@/components/heading";
 import { PageContainer } from "@/components/page-container";
-import { Badge } from "@/components/ui/badge";
-import { Wrapper } from "@/components/wrapper";
 import { CAREER_DATA, SITE_CONFIG } from "@/lib/constants";
 
 const metadata: Metadata = {
@@ -26,59 +23,63 @@ const metadata: Metadata = {
 
 const Career = () => {
   return (
-    <PageContainer centered>
-      <div className="relative flex size-full flex-col items-start gap-5 overflow-hidden">
-        <Badge className="gap-2" role="presentation">
-          <School className="size-5" aria-hidden="true" />
-          Career
-        </Badge>
-        <div className="flex flex-col gap-3">
-          <Heading>経歴</Heading>
-          <ol
-            className="flex flex-col gap-3"
-            aria-label="経歴タイムライン"
-          >
-            {CAREER_DATA.map((item) => (
-              <li
-                className="flex h-fit w-full flex-col"
-                key={item.title}
-                aria-label={`${item.period}: ${item.title}`}
-              >
-                <div className="flex h-fit w-full">
-                  <Wrapper
-                    y={0}
-                    x={-100}
-                    delay={0.35}
-                    className="flex w-1/4 items-center justify-evenly font-rubik text-lg max-sm:text-base"
-                  >
-                    <time>{item.period}</time>
-                  </Wrapper>
-                  <Wrapper
-                    y={0}
-                    x={100}
-                    delay={0.35}
-                    className="education_point relative ml-2 w-3/4 gap-3 border-l-4 border-l-[var(--timeline-border)] p-4"
-                  >
-                    <Link
-                      href={item.link}
-                      rel="noopener noreferrer"
-                      target="_blank"
-                      className="font-poppins text-base text-[var(--text-secondary)] underline [text-wrap:balance] sm:text-2xl"
-                      aria-label={`${item.title}（新しいタブで開きます）`}
-                    >
-                      {item.title}
-                    </Link>
-                    {item.description && (
-                      <p className="w-full font-poppins text-base text-primary max-sm:text-xs">
-                        {item.description}
-                      </p>
-                    )}
-                  </Wrapper>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
+    <PageContainer className="px-6 py-14 sm:px-10 lg:px-16 lg:py-20">
+      <div className="mx-auto w-full max-w-[1240px]">
+        <header className="grid gap-8 border-b border-[var(--portfolio-line)] pb-12 md:grid-cols-[minmax(0,1fr)_minmax(16rem,0.55fr)] md:items-end">
+          <div>
+            <p className="mb-5 text-sm font-medium text-[var(--portfolio-accent)]">
+              Career
+            </p>
+            <h1 className="font-rubik text-[clamp(2.5rem,4.8vw,4.5rem)] font-semibold leading-none -tracking-wider text-[var(--portfolio-ink)]">
+              <span className="sr-only">Career: </span>
+              学びと仕事の記録
+            </h1>
+          </div>
+          <p className="max-w-md text-base leading-8 text-[var(--portfolio-muted)]">
+            北海道での学生生活から、Webサービス開発、社内基盤、AI駆動開発に至るまで。
+          </p>
+        </header>
+
+        <ol
+          className="border-b border-[var(--portfolio-line)]"
+          aria-label="経歴タイムライン"
+        >
+          {CAREER_DATA.map((item, index) => (
+            <li
+              key={item.title}
+              className="grid gap-5 border-t border-[var(--portfolio-line)] py-9 first:border-t-0 md:grid-cols-[10rem_minmax(0,1fr)] md:gap-12 md:py-12"
+            >
+              <div>
+                <span className="mb-3 block font-rubik text-xs font-medium text-[var(--portfolio-accent)]">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <time className="text-sm leading-6 text-[var(--portfolio-muted)]">
+                  {item.period}
+                </time>
+              </div>
+              <div className="max-w-4xl">
+                <Link
+                  href={item.link}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  className="group inline-flex items-start gap-3 font-rubik text-xl font-semibold tracking-tight text-[var(--portfolio-ink)] transition-colors hover:text-[var(--portfolio-accent)] sm:text-2xl"
+                  aria-label={`${item.title}（新しいタブで開きます）`}
+                >
+                  {item.title}
+                  <ArrowUpRight
+                    className="mt-1 size-4 shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                    aria-hidden="true"
+                  />
+                </Link>
+                {item.description && (
+                  <p className="mt-4 max-w-3xl text-base leading-8 text-[var(--portfolio-muted)]">
+                    {item.description}
+                  </p>
+                )}
+              </div>
+            </li>
+          ))}
+        </ol>
       </div>
     </PageContainer>
   );

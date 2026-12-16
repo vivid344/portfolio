@@ -65,11 +65,11 @@ const ContentPage = async ({
     .map((technology) => technology.trim());
 
   return (
-    <PageContainer className="bg-[#f5f7fb] px-6 py-10 [background-image:none] dark:bg-[#050914] sm:px-10 lg:px-16 lg:py-14">
-      <article className="mx-auto w-full max-w-[1400px]">
+    <PageContainer className="px-6 py-10 sm:px-10 lg:px-16 lg:py-14">
+      <article className="mx-auto w-full max-w-[1280px]">
         <Link
           href="/works"
-          className="mb-12 inline-flex items-center gap-2 text-sm font-medium text-slate-600 transition-colors hover:text-blue-700 dark:text-slate-300 dark:hover:text-blue-400"
+          className="mb-12 inline-flex items-center gap-2 text-sm font-medium text-[var(--portfolio-muted)] transition-colors hover:text-[var(--portfolio-accent)]"
         >
           <ArrowLeft
             className="size-4"
@@ -78,8 +78,8 @@ const ContentPage = async ({
           実績一覧へ
         </Link>
 
-        <header className="grid gap-8 border-b border-slate-300 pb-10 dark:border-slate-700 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
-          <h1 className="max-w-5xl font-rubik text-[clamp(2.5rem,6vw,6.5rem)] font-semibold leading-[0.95] tracking-[-0.055em] text-slate-950 dark:text-white">
+        <header className="grid gap-8 border-b border-[var(--portfolio-line)] pb-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
+          <h1 className="max-w-5xl font-rubik text-[clamp(2.25rem,4vw,4.25rem)] font-semibold leading-[1.02] -tracking-wider text-[var(--portfolio-ink)]">
             {content.title}
           </h1>
           {content.link && (
@@ -87,7 +87,7 @@ const ContentPage = async ({
               href={content.link}
               rel="noopener noreferrer"
               target="_blank"
-              className="inline-flex w-fit items-center gap-3 rounded-full bg-slate-950 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-blue-700 dark:bg-white dark:text-slate-950 dark:hover:bg-blue-400"
+              className="inline-flex w-fit items-center gap-3 rounded-full bg-[var(--portfolio-ink)] px-6 py-3 text-sm font-semibold text-[var(--portfolio-canvas)] transition-colors hover:bg-[var(--portfolio-accent)] hover:text-white"
             >
               サイトを見る
               <ArrowUpRight
@@ -108,17 +108,17 @@ const ContentPage = async ({
           <div className="absolute inset-0 border border-black/10 ring-1 ring-inset ring-white/10 dark:border-white/10" />
         </div>
 
-        <div className="grid gap-12 border-b border-slate-300 py-12 dark:border-slate-700 lg:grid-cols-[minmax(12rem,0.7fr)_minmax(0,1.8fr)] lg:py-16">
-          <h2 className="font-rubik text-sm font-semibold text-blue-700 dark:text-blue-400">
+        <div className="grid gap-12 border-b border-[var(--portfolio-line)] py-12 lg:grid-cols-[minmax(12rem,0.7fr)_minmax(0,1.8fr)] lg:py-16">
+          <h2 className="font-rubik text-sm font-semibold text-[var(--portfolio-accent)]">
             プロジェクトについて
           </h2>
-          <p className="max-w-3xl whitespace-pre-line text-lg leading-9 text-slate-700 dark:text-slate-200 sm:text-xl sm:leading-10">
+          <p className="max-w-3xl whitespace-pre-line text-lg leading-9 text-[var(--portfolio-muted)] sm:text-xl sm:leading-10">
             {body}
           </p>
         </div>
 
         <div className="grid gap-8 py-12 lg:grid-cols-[minmax(12rem,0.7fr)_minmax(0,1.8fr)] lg:py-16">
-          <h2 className="font-rubik text-sm font-semibold text-blue-700 dark:text-blue-400">
+          <h2 className="font-rubik text-sm font-semibold text-[var(--portfolio-accent)]">
             使用技術
           </h2>
           <ul
@@ -128,7 +128,7 @@ const ContentPage = async ({
             {technologies.map((technology) => (
               <li
                 key={technology}
-                className="rounded-full border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 dark:border-slate-700 dark:text-slate-200"
+                className="rounded-full border border-[var(--portfolio-line)] px-4 py-2 text-sm font-medium text-[var(--portfolio-ink)]"
               >
                 {technology}
               </li>

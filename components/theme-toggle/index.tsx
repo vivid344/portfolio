@@ -28,7 +28,7 @@ export const ThemeToggle = () => {
       onClick={cycleTheme}
       aria-label={themeLabels[theme]}
       title={themeLabels[theme]}
-      className="size-8 md:size-10"
+      className="size-8 rounded-full text-[var(--portfolio-muted)] hover:bg-[var(--portfolio-surface)] hover:text-[var(--portfolio-ink)] md:size-9"
     >
       {theme === "light" && (
         <Sun

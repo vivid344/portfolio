@@ -3,7 +3,7 @@ export const SITE_CONFIG = {
   nameEn: "Ryoya Miyoshi",
   nameJa: "三好良弥",
   description:
-    "Webフロントエンドエンジニア 三好良弥のポートフォリオサイトです。",
+    "Webフロントエンド、社内基盤、AI駆動開発に取り組む三好良弥のポートフォリオサイトです。",
   url: "https://vivid344.vercel.app",
   ogImage: "https://vivid344.vercel.app/ogp.jpg",
   locale: "ja_JP",

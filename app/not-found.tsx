@@ -1,10 +1,8 @@
 import { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, Home } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 
 import { PageContainer } from "@/components/page-container";
-import { Button } from "@/components/ui/button";
-import { Wrapper } from "@/components/wrapper";
 
 const metadata: Metadata = {
   title: "404 - Page Not Found",
@@ -13,63 +11,40 @@ const metadata: Metadata = {
 
 const NotFound = () => {
   return (
-    <PageContainer centered>
+    <PageContainer className="items-center px-6 py-16 sm:px-10 lg:px-16">
       <div
-        className="flex size-full flex-col items-center justify-center gap-6 text-center"
+        className="mx-auto grid w-full max-w-[1100px] gap-10 border-y border-[var(--portfolio-line)] py-14 md:grid-cols-[0.55fr_1.45fr] md:items-center md:py-20"
         role="alert"
         aria-labelledby="error-title"
         aria-describedby="error-description"
       >
-        <Wrapper y={-50}>
+        <p className="font-rubik text-6xl font-semibold tracking-[-0.06em] text-[var(--portfolio-accent)] sm:text-7xl">
+          404
+        </p>
+        <div>
           <h1
             id="error-title"
-            className="font-rubik text-9xl font-bold text-primary max-sm:text-7xl"
+            className="font-rubik text-3xl font-semibold tracking-tight text-[var(--portfolio-ink)] sm:text-4xl"
           >
-            404
-            <span className="sr-only">
-              エラー - ページが見つかりません
-            </span>
+            ページが見つかりません
           </h1>
-        </Wrapper>
-        <Wrapper delay={0.2}>
-          <h2 className="font-poppins text-2xl text-[var(--text-secondary)] max-sm:text-xl">
-            お探しのページが見つかりませんでした
-          </h2>
-        </Wrapper>
-        <Wrapper delay={0.3}>
           <p
             id="error-description"
-            className="max-w-md font-poppins text-base text-muted-foreground"
+            className="mt-5 max-w-xl text-base leading-8 text-[var(--portfolio-muted)]"
           >
-            ページが移動または削除された可能性があります。
-            URLをご確認の上、再度お試しください。
+            URLが変更されたか、ページが削除された可能性があります。
           </p>
-        </Wrapper>
-        <Wrapper delay={0.4}>
-          <nav
-            className="flex gap-4"
-            aria-label="エラーページナビゲーション"
+          <Link
+            href="/"
+            className="mt-8 inline-flex items-center gap-2 rounded-full border border-[var(--portfolio-line)] px-5 py-2.5 text-sm font-semibold text-[var(--portfolio-ink)] transition-colors hover:border-[var(--portfolio-accent)] hover:text-[var(--portfolio-accent)]"
           >
-            <Button asChild variant="outline">
-              <Link href="/">
-                <Home
-                  className="mr-2 size-4"
-                  aria-hidden="true"
-                />
-                ホームへ戻る
-              </Link>
-            </Button>
-            <Button asChild variant="ghost">
-              <Link href="/">
-                <ArrowLeft
-                  className="mr-2 size-4"
-                  aria-hidden="true"
-                />
-                前のページへ
-              </Link>
-            </Button>
-          </nav>
-        </Wrapper>
+            <ArrowLeft
+              className="size-4"
+              aria-hidden="true"
+            />
+            ホームへ戻る
+          </Link>
+        </div>
       </div>
     </PageContainer>
   );
