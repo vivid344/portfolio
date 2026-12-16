@@ -12,4 +12,11 @@ const getWorkImage = (
   image?.[0]?.url ??
   "/no_image.png";
 
-export { getWorkImage, WORK_IMAGE_OVERRIDES };
+const normalizeWorkBody = (body: string) =>
+  body.replace(/\\n/g, "\n");
+
+export {
+  getWorkImage,
+  normalizeWorkBody,
+  WORK_IMAGE_OVERRIDES,
+};
